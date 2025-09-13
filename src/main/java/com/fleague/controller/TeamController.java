@@ -1,6 +1,6 @@
 package com.fleague.controller;
 
-import com.fleague.model.Team;
+import com.fleague.dto.TeamDTO;
 import com.fleague.service.TeamService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -19,13 +19,13 @@ public class TeamController {
     }
 
     @GetMapping("/all")
-    public List<Team> getTeams(){
-        return teamService.getTeams();
+    public ResponseEntity<List<TeamDTO>> getTeams() {
+        return ResponseEntity.ok(teamService.getTeams());
     }
 
     @PostMapping("/add")
-    public ResponseEntity<Team> createTeam(@RequestBody Team team) {
-        Team savedTeam = teamService.addTeam(team);
+    public ResponseEntity<TeamDTO> createTeam(@RequestBody TeamDTO teamDTO) {
+        TeamDTO savedTeam = teamService.addTeam(teamDTO);
         return ResponseEntity.ok(savedTeam);
     }
 }

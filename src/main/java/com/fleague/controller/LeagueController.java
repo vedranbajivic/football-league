@@ -1,6 +1,6 @@
 package com.fleague.controller;
 
-import com.fleague.model.League;
+import com.fleague.dto.LeagueDTO;
 import com.fleague.service.LeagueService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -19,13 +19,13 @@ public class LeagueController {
     }
 
     @GetMapping("/all")
-    public List<League> getLeagues(){
-        return leagueService.getLeagues();
+    public ResponseEntity<List<LeagueDTO>> getLeagues() {
+        return ResponseEntity.ok(leagueService.getLeagues());
     }
 
     @PostMapping("/add")
-    public ResponseEntity<League> createLeague(@RequestBody League league) {
-        League savedLeague = leagueService.addLeague(league);
+    public ResponseEntity<LeagueDTO> createLeague(@RequestBody LeagueDTO leagueDTO) {
+        LeagueDTO savedLeague = leagueService.addLeague(leagueDTO);
         return ResponseEntity.ok(savedLeague);
     }
 }

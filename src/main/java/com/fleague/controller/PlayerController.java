@@ -1,6 +1,6 @@
 package com.fleague.controller;
 
-import com.fleague.model.Player;
+import com.fleague.dto.PlayerDTO;
 import com.fleague.service.PlayerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -19,13 +19,13 @@ public class PlayerController {
     }
 
     @GetMapping("/all")
-    public List<Player> getPlayers(){
-        return playerService.getPlayers();
+    public ResponseEntity<List<PlayerDTO>> getPlayers() {
+        return ResponseEntity.ok(playerService.getPlayers());
     }
 
     @PostMapping("/add")
-    public ResponseEntity<Player> createPlayer(@RequestBody Player player) {
-        Player savedPlayer = playerService.addPlayer(player);
+    public ResponseEntity<PlayerDTO> createPlayer(@RequestBody PlayerDTO playerDTO) {
+        PlayerDTO savedPlayer = playerService.addPlayer(playerDTO);
         return ResponseEntity.ok(savedPlayer);
     }
 }
