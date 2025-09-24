@@ -1,0 +1,6 @@
+- MATCHMAPPER //TODO homeTeam, awayTeam i season postaviti kasnije u servisu
+- PLAYERMAPPER //TODO team i season treba postaviti kasnije iz servisa
+- PLAYERMATCHSTATSMAPPER //TODO player i match se postavljaju kasnije u servisu
+
+- dorada SecurityConfig-a
+
