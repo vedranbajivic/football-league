@@ -25,7 +25,38 @@ public class LeagueService {
         return leagueRepository.saveAll(entities).stream().map(leagueMapper::toDTO).toList();
     }
 
+    public LeagueDTO getLeagueById(Long id) {
+        return leagueRepository.findById(id).map(leagueMapper::toDTO).orElse(null);
+    }
+
     public List<LeagueDTO> getAllLeagues() {
         return leagueRepository.findAll().stream().map(leagueMapper::toDTO).toList();
+    }
+
+    public LeagueDTO updateLeague(LeagueDTO dto) {
+        League existing = leagueRepository.findById(dto.getLeagueId()).orElse(null);
+        if (existing == null) return null;
+
+        existing.setName(dto.getName());
+        existing.setCountry(dto.getCountry());
+        existing.setLevel(dto.getLevel());
+
+        return leagueMapper.toDTO(leagueRepository.save(existing));
+    }
+
+    public boolean deleteLeague(Long id) {
+        if (leagueRepository.existsById(id)) {
+            leagueRepository.deleteById(id);
+            return true;
+        }
+        return false;
+    }
+
+    public List<Long> deleteLeagues(List<Long> ids) {
+        List<League> leaguesToDelete = leagueRepository.findAllById(ids);
+        leagueRepository.deleteAll(leaguesToDelete);
+        return leaguesToDelete.stream()
+                .map(League::getLeagueId)
+                .toList();
     }
 }
